@@ -1,4 +1,4 @@
-Instead of KNP, NGINX can be used:
+Instead of KNP, NGINX can be used to forward notifications:
 
 ```
 server {
@@ -6,6 +6,10 @@ server {
   server_name  killbill-public.acme.com;
 
   location /notifications/killbill-adyen {
+      proxy_set_header X-Real-IP $remote_addr;
+      proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+      proxy_set_header X-Forwarded-Proto $scheme;
+
       proxy_set_header Authorization "Basic YWRtaW46cGFzc3dvcmQ=";
       proxy_set_header X-Killbill-ApiKey bob;
       proxy_set_header X-Killbill-ApiSecret lazar;
