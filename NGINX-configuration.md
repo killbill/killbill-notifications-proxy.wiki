@@ -16,7 +16,6 @@ server {
       proxy_set_header X-Killbill-CreatedBy Adyen;
       proxy_pass http://killbill-internal.acme.com:8080/1.0/kb/paymentGateways/notification/killbill-adyen;
 
-
       proxy_hide_header Set-Cookie;
       proxy_hide_header Access-Control-Allow-Origin;
       proxy_hide_header Access-Control-Allow-Methods;
